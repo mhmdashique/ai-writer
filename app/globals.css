@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/*
+ * Single premium black & white theme (no light/dark switching).
+ * `dark:` utilities only apply under a `.dark` ancestor, which the app never
+ * sets — so the site renders the same light monochrome theme on every system.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-app: #eae8e3;
+  --bg-surface: #ffffff;
+  --border-subtle: #dad8d2;
+  --text-main: #111111;
+  --text-muted: #5a5a65;
+  --primary-bg: #111111;
+  --primary-fg: #ffffff;
+  --selection-bg: #e3e0f8;
+  --removed-bg: #fadada;
+  --removed-fg: #8a1c1c;
+  --added-bg: #d5f2df;
+  --added-fg: #14653a;
+  --verified-bg: #d5f2df;
+  --verified-fg: #14653a;
+  --warning-bg: #fff3d6;
+  --warning-fg: #6b4b00;
+}
+
+.dark {
+  --bg-app: #14140f;
+  --bg-surface: #1d1d18;
+  --border-subtle: #33332c;
+  --text-main: #f2f1ec;
+  --text-muted: #a9a9a0;
+  --primary-bg: #f2f1ec;
+  --primary-fg: #111111;
+  --selection-bg: #34305a;
+  --removed-bg: #471d1d;
+  --removed-fg: #fca5a5;
+  --added-bg: #173d27;
+  --added-fg: #86efac;
+  --verified-bg: #173d27;
+  --verified-fg: #86efac;
+  --warning-bg: #423310;
+  --warning-fg: #fde68a;
+}
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-primary: var(--primary-bg);
+  --color-primary-dark: var(--primary-bg);
+  --color-accent: #18181b;
+  --color-surface: var(--bg-app);
+  --color-surface-dark: var(--bg-app);
+  --color-card: var(--bg-surface);
+  --color-border-subtle: var(--border-subtle);
+  --radius-card: 1.125rem;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.08);
+  --shadow-lifted: 0 2px 4px rgb(0 0 0 / 0.06), 0 16px 40px -16px rgb(0 0 0 / 0.16);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+  font-size: 90%;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSubtle {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-3px) rotate(-3deg); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float-subtle {
+  animation: floatSubtle 4.5s ease-in-out infinite;
+}
+
+/* Subtle monochrome architectural background for public pages */
+.bg-editorial-grid {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgb(24 24 27 / 0.045), transparent 55%),
+    linear-gradient(to right, rgb(24 24 27 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(24 24 27 / 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  @apply bg-surface text-zinc-900 dark:bg-surface-dark dark:text-zinc-100;
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01" on, "cv11" on, "liga" on;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.011em;
+}
+
+/* Consistent heading typography everywhere (Inter, tight tracking). */
+h1, h2, h3, h4 {
+  font-family: var(--font-sans);
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--text-main);
+}
+
+/* Slim, neutral scrollbars (sidebar panels, dropdowns, editor). */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(161 161 170 / 0.55) transparent;
+}
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: rgb(161 161 170 / 0.55); border-radius: 999px; }
+*::-webkit-scrollbar-thumb:hover { background: rgb(129 129 139 / 0.75); }
+*::-webkit-scrollbar-track { background: transparent; }
+
+section[id] { scroll-margin-top: 5.5rem; }
+
+/* Kill the browser's blue/yellow autofill paint — keep inputs monochrome. */
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  -webkit-text-fill-color: #09090b;
+  caret-color: #09090b;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Tiptap editor — refined Inter prose */
+.tiptap { @apply min-h-[320px] outline-none text-[1.05rem] leading-7; }
+.tiptap h1 { @apply text-3xl font-bold mt-8 mb-3 tracking-tight; }
+.tiptap h2 { @apply text-2xl font-bold mt-7 mb-2 tracking-tight; }
+.tiptap h3 { @apply text-xl font-semibold mt-6 mb-2 tracking-tight; }
+.tiptap p { @apply my-3 leading-7; }
+.tiptap ul { @apply list-disc pl-6 my-3 space-y-1; }
+.tiptap ol { @apply list-decimal pl-6 my-3 space-y-1; }
+.tiptap blockquote { @apply border-l-4 border-zinc-400 pl-4 italic my-3 text-zinc-600 dark:border-zinc-600 dark:text-zinc-400; }
+.tiptap code { @apply rounded bg-zinc-100 px-1 py-0.5 font-mono text-[0.9em] dark:bg-zinc-800; }
+.tiptap pre { @apply rounded-2xl bg-zinc-900 p-4 my-4 overflow-x-auto text-zinc-100 dark:bg-zinc-950; }
+.tiptap pre code { @apply bg-transparent p-0; }
+.tiptap table { @apply w-full border-collapse my-4 text-sm; }
+.tiptap th, .tiptap td { @apply border border-zinc-300 dark:border-zinc-700 px-3 py-2 text-left align-top; }
+.tiptap th { @apply bg-zinc-100 dark:bg-zinc-900 font-semibold; }
+.tiptap a { @apply text-zinc-900 underline decoration-zinc-400 underline-offset-2 hover:text-zinc-600 dark:text-zinc-100 dark:decoration-zinc-600; }
+.tiptap ::selection { background: #d4d4d8; color: #000000; }
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  @apply text-zinc-400 float-left pointer-events-none h-0;
+}

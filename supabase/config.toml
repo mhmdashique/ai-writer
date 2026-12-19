@@ -1,0 +1,17 @@
+project_id = "ai-writer"
+
+[api]
+port = 54321
+schemas = ["public", "storage", "graphql_public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/app"]
+
+# After creating the single owner account, disable public sign-ups here:
+# [auth.signups] enable_signups = false  (or toggle in the hosted dashboard)
